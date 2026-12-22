@@ -42,7 +42,8 @@ public static class CIBuild
 
 Then from CI: `unity build <project> --target <t> --execute-method CIBuild.BuildAll`
 where `BuildAll` builds content first, then calls `BuildPipeline.BuildPlayer`.
-See the unity-headless-cli skill for the full CI recipes (auth, license, build command).
+See the unity-headless-cli skill for the `unity build` options. It has no
+recipe for CI sign-in or license activation.
 
 ## Verify with a real content build
 

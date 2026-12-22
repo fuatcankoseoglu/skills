@@ -15,8 +15,8 @@ daily use, builds, and remote content. Everything runs headless. No menu paths.
   2.9.0 and 3.1.0).
 - The Unity CLI with a running headless editor, so `unity command script eval` works.
   If the project is not set up for that yet, use the **unity-headless-cli** skill first.
-- To add the package headless, use the **unity-package-management** skill, or
-  follow the latest-version lookup in [references/setup.md](references/setup.md).
+- To add the package headless, follow the latest-version lookup in
+  [references/setup.md](references/setup.md).
 
 ## Step 1: Ask before touching anything
 

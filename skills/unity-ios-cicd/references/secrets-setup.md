@@ -181,7 +181,7 @@ What it is: the password match uses to encrypt everything in the certs
 repo. Whoever has repo access still cannot read the certs without it.
 
 How to get it: generate it, long and random (in Way A the agent
-generates and stores it in one pipe, see above):
+generates it to a file and stores it from that file, see above):
 
 ```bash
 openssl rand -base64 24

@@ -15,9 +15,8 @@ Distilled from the official Unity CLI reference: https://docs.unity.com/en-us/un
 ## Install
 
 ```bash
-brew install --cask unity-cli      # macOS
-# or
 curl -fsSL https://public-cdn.cloud.unity3d.com/hub/prod/cli/install.sh | UNITY_CLI_CHANNEL=beta bash
+# macOS alternative: brew install --cask unity-cli (the 1.0.0-beta.6 cask binary hung at start)
 unity --version
 unity pipeline install --project-path <project>
 unity pipeline install --package-version 0.9.0-exp.1 --project-path <project>   # pin a version
@@ -129,7 +128,7 @@ Attribute properties: `MainThreadRequired` defaults to true, set it to false onl
 ## Automation contract
 
 - `--format json|tsv|ndjson` on any command, `--json` is shorthand. Piped stdout defaults to TSV, errors go to stderr. With `ndjson`, a failure ends in a `{"type":"result","success":false,...}` frame.
-- Exit codes: `0` ok, `1` error, `2` usage error (bad flag or value), `6` command failed (eval compile error, no editor reachable, test failures, auth or cloud failure), `130` Ctrl+C, `143` SIGTERM.
+- Exit codes: `0` ok, `1` error, `2` usage error (bad flag or value), `6` command failed (no editor reachable, test failures, auth or cloud failure), `130` Ctrl+C, `143` SIGTERM. A compile error in `script eval` can exit `0` or `6`, depending on the CLI version, so check `success` in the `--json` result.
 - `unity run <project> --command <name> -- <args>`: start a batchmode editor, run one registered `[CliCommand]`, exit. Use `--timeout <seconds>`. No long-lived editor needed.
 - `unity test <project>`: EditMode/PlayMode. `--report-format nunit|junit|nunit,junit`, `--junit-output <path>`, `--coverage` (needs the Code Coverage package), `--coverage-output <dir>`.
 - `unity build <project>`: `--execute-method` is optional now. On Unity 6, `--profile <path-or-name>` builds a Build Profile. Desktop targets build with only `--target` and `--output-path`.

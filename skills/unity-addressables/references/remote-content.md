@@ -11,7 +11,8 @@ fails and offer a real option: a free static host (Cloudflare R2 free tier,
 or GitHub Pages for small content) or the local test server below until
 they pick one.
 Unity's paid CCD service also works but is out of scope here; if the project
-uses Unity Gaming Services, see the build-live-game skill.
+uses Unity Gaming Services, see the build-live-game skill in Unity's own
+collection (https://github.com/Unity-Technologies/skills).
 
 ## 1. Turn on the remote catalog and make a group remote
 

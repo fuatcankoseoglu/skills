@@ -23,12 +23,13 @@ Use the current git repo root (`git rev-parse --show-toplevel`), or the director
 unity --version
 ```
 
-If that fails, tell the user you need to install the Unity CLI (beta) and ask to proceed. On yes, use one of:
+If that fails, tell the user you need to install the Unity CLI (beta) and ask to proceed. On yes, run:
 
 ```bash
-brew install --cask unity-cli
 curl -fsSL https://public-cdn.cloud.unity3d.com/hub/prod/cli/install.sh | UNITY_CLI_CHANNEL=beta bash
 ```
+
+On macOS, `brew install --cask unity-cli` also exists. Prefer the script: the 1.0.0-beta.6 cask installed, but its binary hung at start.
 
 The script installs to `~/.unity/bin/unity`. Make sure that it is on `PATH` in non-login shells (SSH, CI).
 
@@ -48,7 +49,7 @@ Copy the bundled reference into the project so it lives with the code:
 
 ```bash
 mkdir -p <root>/docs
-cp "${CLAUDE_PLUGIN_ROOT}/skills/unity-headless-cli/references/unity-cli-ref.md" <root>/docs/unity-cli-ref.md
+cp "${CLAUDE_PLUGIN_ROOT}/references/unity-cli-ref.md" <root>/docs/unity-cli-ref.md
 ```
 
 (`${CLAUDE_PLUGIN_ROOT}` is the installed plugin's directory. If it is not set, use this skill's own folder as the source.) If `docs/unity-cli-ref.md` already exists, overwrite it only after confirming, so you do not clobber local edits.
@@ -117,7 +118,7 @@ unity command lighting bake --detach --json --project-path <root>   # prints a j
 unity job wait <jobId> --json
 ```
 
-Exit codes: `0` ok, `2` usage error, `6` command failed (compile error in eval, no editor reachable, tests failed), `130` Ctrl+C, `143` SIGTERM.
+Exit codes: `0` ok, `2` usage error, `6` command failed (no editor reachable, tests failed), `130` Ctrl+C, `143` SIGTERM. A compile error in `script eval` can exit `0` or `6`, depending on the CLI version. Use `--json` and check `success` in the result.
 
 Prefer `--project-path` or `UNITY_PROJECT_PATH`. `unity pipeline list` and `unity editors running` can show zero rows while batchmode editors answer commands; trust `unity command`, not the lists.
 
