@@ -14,7 +14,7 @@
       },
       "category": "development",
       "source": "./skills/unity-addressables",
-      "homepage": "https://github.com/Codeturion/skills"
+      "homepage": "https://github.com/fuatcankoseoglu/skills"
     },
     {
       "name": "unity-ios-cicd",
@@ -24,7 +24,7 @@
       },
       "category": "development",
       "source": "./skills/unity-ios-cicd",
-      "homepage": "https://github.com/Codeturion/skills"
+      "homepage": "https://github.com/fuatcankoseoglu/skills"
     },
     {
       "name": "unity-headless-cli",
@@ -34,7 +34,7 @@
       },
       "category": "development",
       "source": "./skills/unity-headless-cli",
-      "homepage": "https://github.com/Codeturion/skills"
+      "homepage": "https://github.com/fuatcankoseoglu/skills"
     },
     {
       "name": "unity-object-pooling",
@@ -44,7 +44,7 @@
       },
       "category": "optimization",
       "source": "./skills/unity-object-pooling",
-      "homepage": "https://github.com/Codeturion/skills"
+      "homepage": "https://github.com/fuatcankoseoglu/skills"
     }
   ]
 }

@@ -2,7 +2,7 @@
 // Run from the repo root: node scripts/build-skills-js.mjs
 import { readdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 
-const REPO = "https://github.com/Codeturion/skills";
+const REPO = "https://github.com/fuatcankoseoglu/skills";
 const required = ["id", "slug", "area", "status", "verified", "blurb", "detail", "sections", "requires", "notes"];
 
 const entries = [];

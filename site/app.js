@@ -1,10 +1,10 @@
 const state = { query: "", area: "all", status: "all", open: null, copied: null };
 
 function installText(s) {
-  return "npx skills add Codeturion/skills --skill " + s.slug + "\n# or as a Claude Code plugin:\n/plugin marketplace add Codeturion/skills\n/plugin install " + s.slug + "@skills";
+  return "npx skills add fuatcankoseoglu/skills --skill " + s.slug + "\n# or as a Claude Code plugin:\n/plugin marketplace add fuatcankoseoglu/skills\n/plugin install " + s.slug + "@skills";
 }
 function promptText(s) {
-  return "Install the " + s.slug + " agent skill by running: npx skills add Codeturion/skills --skill " + s.slug + ". Then read its SKILL.md and let me know when it is finished.";
+  return "Install the " + s.slug + " agent skill by running: npx skills add fuatcankoseoglu/skills --skill " + s.slug + ". Then read its SKILL.md and let me know when it is finished.";
 }
 function copyText(key, text) {
   navigator.clipboard.writeText(text).then(() => {
@@ -152,7 +152,7 @@ function openFromHash() {
 window.addEventListener("hashchange", openFromHash);
 openFromHash();
 
-fetch("https://api.github.com/repos/Codeturion/skills")
+fetch("https://api.github.com/repos/fuatcankoseoglu/skills")
   .then(r => r.ok ? r.json() : null)
   .then(d => {
     if (!d) return;

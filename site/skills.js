@@ -12,7 +12,7 @@ const SKILLS = [
     "sections": "setup · groups-and-labels · runtime-loading · build-and-ci · remote-content · test-cases",
     "requires": "unity-headless-cli (for the scan recipes)",
     "notes": "Covers Addressables 2.9 and 3.1.",
-    "repo": "https://github.com/Codeturion/skills/tree/main/skills/unity-addressables",
+    "repo": "https://github.com/fuatcankoseoglu/skills/tree/main/skills/unity-addressables",
     "name": "unity-addressables"
   },
   {
@@ -23,10 +23,10 @@ const SKILLS = [
     "verified": "2026-08 · 6000.3",
     "blurb": "Set up Unity's official CLI and drive the editor over SSH, no GUI, no MCP server",
     "detail": "Installs and wires up Unity's official CLI (com.unity.pipeline) so a terminal or an agent can drive the editor: create GameObjects, edit assets, run tests, eval live C# with 200 to 600 ms round trips. The part worth reading is keeping the editor alive between calls without deadlocking on the compile pipeline.",
-    "sections": "bootstrap · unity <cmd> · eval / eval_file · run_tests · detached jobs · custom [CliCommand] tools · test-cases",
+    "sections": "bootstrap · unity command <group> <name> · script eval / eval_file · test run · detached jobs · custom [CliCommand(group, name, description)] tools · test-cases",
     "requires": "nothing, start here",
     "notes": "Verified on macOS with Unity 6000.3. Windows is untested.",
-    "repo": "https://github.com/Codeturion/skills/tree/main/skills/unity-headless-cli",
+    "repo": "https://github.com/fuatcankoseoglu/skills/tree/main/skills/unity-headless-cli",
     "name": "unity-headless-cli"
   },
   {
@@ -40,7 +40,7 @@ const SKILLS = [
     "sections": "runner-setup · secrets-setup · fastlane-reference · workflow-reference · troubleshooting · test-cases",
     "requires": "nothing (self-contained; unity-headless-cli pairs well)",
     "notes": "Verified against a live pipeline shipping TestFlight builds from a headless Apple Silicon Mac mini. CocoaPods projects (Firebase, ad SDKs) covered: EDM4U export and workspace build verified on a real editor (signed pods upload not re-verified, only the build target differs). Ends at TestFlight; needs the 99 USD/year Apple Developer membership and a Mac that stays awake.",
-    "repo": "https://github.com/Codeturion/skills/tree/main/skills/unity-ios-cicd",
+    "repo": "https://github.com/fuatcankoseoglu/skills/tree/main/skills/unity-ios-cicd",
     "name": "unity-ios-cicd"
   },
   {
@@ -54,7 +54,7 @@ const SKILLS = [
     "sections": "deciding-and-diagnosing · objectpool-basics · gameobject-pooling · collection-pools · pitfalls · migration · test-cases",
     "requires": "nothing, core engine API (Unity 2021.1+)",
     "notes": "Every number is a 5-run median from a real editor; overturned results kept in the record as lessons.",
-    "repo": "https://github.com/Codeturion/skills/tree/main/skills/unity-object-pooling",
+    "repo": "https://github.com/fuatcankoseoglu/skills/tree/main/skills/unity-object-pooling",
     "name": "unity-object-pooling"
   },
   {
@@ -68,7 +68,7 @@ const SKILLS = [
     "sections": "not written yet",
     "requires": "unity-headless-cli",
     "notes": "In the pipeline.",
-    "repo": "https://github.com/Codeturion/skills",
+    "repo": "https://github.com/fuatcankoseoglu/skills",
     "name": "unity-playmode-automation"
   },
   {
@@ -82,7 +82,7 @@ const SKILLS = [
     "sections": "not written yet",
     "requires": "unity-headless-cli",
     "notes": "On the roadmap.",
-    "repo": "https://github.com/Codeturion/skills",
+    "repo": "https://github.com/fuatcankoseoglu/skills",
     "name": "unity-build-pipeline"
   },
   {
@@ -96,7 +96,7 @@ const SKILLS = [
     "sections": "not written yet",
     "requires": "unity-headless-cli",
     "notes": "On the roadmap.",
-    "repo": "https://github.com/Codeturion/skills",
+    "repo": "https://github.com/fuatcankoseoglu/skills",
     "name": "unity-profiling"
   },
   {
@@ -110,7 +110,7 @@ const SKILLS = [
     "sections": "not written yet",
     "requires": "unity-headless-cli",
     "notes": "On the roadmap.",
-    "repo": "https://github.com/Codeturion/skills",
+    "repo": "https://github.com/fuatcankoseoglu/skills",
     "name": "unity-asset-hygiene"
   },
   {
@@ -124,7 +124,7 @@ const SKILLS = [
     "sections": "not written yet",
     "requires": "unity-headless-cli",
     "notes": "On the roadmap.",
-    "repo": "https://github.com/Codeturion/skills",
+    "repo": "https://github.com/fuatcankoseoglu/skills",
     "name": "unity-upm-registry"
   }
 ];
