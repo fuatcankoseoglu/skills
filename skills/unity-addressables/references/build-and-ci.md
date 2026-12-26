@@ -9,7 +9,7 @@ missing bundles.
 
 ## Build content headless
 
-Save and run with `unity command script eval_file <file> --project-path <root>`:
+Save and run with `unity command script eval --file <file> --project-path <root>`:
 
 ```csharp
 // Build Addressables content headless; report success or the error.
@@ -87,10 +87,12 @@ The test assembly (asmdef) needs references to `UnityEngine.TestRunner`,
 async. Entering play mode reloads the domain and drops a synchronous request.
 
 ```bash
-unity command test run --mode PlayMode --async_tests --project-path <root>
-# poll until "status": "completed"
-unity command test status --project-path <root>
+unity command test run --mode playmode --async-tests true --wait --project-path <root>
 ```
+
+`--wait` returns when the run ends. The exit code is 0 only if all tests pass.
+The test commands need `com.unity.test-framework` in the project, because
+`com.unity.pipeline` 1.2.0 does not bring it in.
 
 EditMode tests run fine synchronously.
 

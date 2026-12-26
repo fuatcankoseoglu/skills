@@ -34,12 +34,13 @@ upgrade can silently reset group build and load paths back to Local while
 
 ## 2. Create the settings asset
 
-Save as `create_settings.cs` and run
-`unity command script eval_file create_settings.cs --project-path <root>`:
+Save as `<root>/AgentScripts/create_settings.cs` and run
+`unity command script eval --file AgentScripts/create_settings.cs --project-path <root>`.
+A relative path starts at the project root:
 
 ```csharp
 // Create AddressableAssetSettings if the project has none (idempotent).
-// eval code is a method body: no using directives, fully qualify names.
+// Full names, so no using lines are necessary.
 var settings = UnityEditor.AddressableAssets.AddressableAssetSettingsDefaultObject.Settings;
 if (settings == null)
 {

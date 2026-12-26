@@ -11,8 +11,9 @@ daily use, builds, and remote content. Everything runs headless. No menu paths.
 
 ## Requirements
 
-- Unity 6 (verified on 6000.3) and Addressables 2.x or 3.x (verified on
-  2.9.0 and 3.1.0).
+- Unity 6 and Addressables 2.x or newer. The full record is on 2.9.0 and
+  3.1.0 (Unity 6000.3). Setup, groups, scan, content build and PlayMode tests
+  are also verified on 5.0.0 (Unity 6000.7).
 - The Unity CLI with a running headless editor, so `unity command script eval` works.
   If the project is not set up for that yet, use the **unity-headless-cli** skill first.
 - To add the package headless, follow the latest-version lookup in
@@ -61,9 +62,10 @@ Never assume the project's Addressables layout. Get ground truth first.
 - If `docs/addressables.md` exists in the project, read it for the intended
   layout, then confirm with a scan. Update it after changes.
 
-**Eval gotcha:** code passed to `unity command script eval` compiles as a method body.
-`using` directives are not allowed there. Fully qualify every name
-(`UnityEditor.AddressableAssets.AddressableAssetSettingsDefaultObject.Settings`).
+**Eval note:** `unity command script eval` compiles the code as a script, so
+`using` lines are legal. The snippets in this skill use full names
+(`UnityEditor.AddressableAssets.AddressableAssetSettingsDefaultObject.Settings`)
+and need none.
 
 ## Step 3: Core rules (always apply)
 

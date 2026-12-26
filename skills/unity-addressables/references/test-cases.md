@@ -10,6 +10,26 @@ Everything this skill claims was executed before the PR opened. Environment:
 - A production-scale Unity 6 project with the same Addressables version was
   used as the reference for the group strategy and CDN invariants
 
+## Re-run on Addressables 5.0.0 and com.unity.pipeline 1.2.0 (2026-12-26)
+
+Rig: scratch project, Unity 6000.7.1f1 batchmode editor on macOS arm64,
+Unity CLI 1.4.0, com.unity.test-framework 1.9.0. The snippets were read
+from the files of this skill and run as they are.
+
+- [x] `script eval --file <file>` replaces `script eval_file <file>`, which
+      package 1.0.0 removed (exit 13, "No command named"). A relative path
+      starts at the project root, also from a different working directory
+- [x] Settings creation, group with entry and label, full scan
+- [x] Content build: `BUILD OK: bundles=1`
+- [x] "Use Existing Build", then PlayMode tests that load one address and
+      one label: `test run --mode playmode --async-tests true --wait`,
+      2/2 passed, exit 0
+- [x] `--async_tests` is refused (exit 2, "Did you mean --async-tests?")
+- [x] `using` lines are legal in `script eval`
+- [ ] Remote content, content updates, compression settings and the trap
+      list were NOT re-run on 5.0.0. Their record is the 2.9.0 and 3.1.0
+      one below
+
 ## Command names re-checked for com.unity.pipeline 0.9.0-exp.1 (2026-10-27)
 
 Package 0.9.0 groups every command. The snippets in this skill now use
