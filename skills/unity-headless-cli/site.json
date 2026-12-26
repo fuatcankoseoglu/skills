@@ -3,10 +3,10 @@
   "slug": "unity-headless-cli",
   "area": "core",
   "status": "verified",
-  "verified": "2026-08 \u00b7 6000.3",
+  "verified": "2026-12 \u00b7 6000.7",
   "blurb": "Set up Unity's official CLI and drive the editor over SSH, no GUI, no MCP server",
-  "detail": "Installs and wires up Unity's official CLI (com.unity.pipeline) so a terminal or an agent can drive the editor: create GameObjects, edit assets, run tests, eval live C# with 200 to 600 ms round trips. The part worth reading is keeping the editor alive between calls without deadlocking on the compile pipeline.",
-  "sections": "bootstrap \u00b7 unity command <group> <name> \u00b7 script eval / eval_file \u00b7 test run \u00b7 detached jobs \u00b7 custom [CliCommand(group, name, description)] tools \u00b7 test-cases",
+  "detail": "Installs and wires up Unity's official CLI (com.unity.pipeline) so a terminal or an agent can drive the editor: create GameObjects, edit assets, run tests, eval live C# with 40 ms round trips. The part worth reading is what the docs leave out: which package version compiles on which editor, how to wait for work that answers too early, and why a headless Mac hangs on a keychain window nobody sees.",
+  "sections": "bootstrap \u00b7 package version per editor \u00b7 unity command <group> <name> \u00b7 script eval \u00b7 waits \u00b7 exit codes \u00b7 custom [CliGroupCommand] tools \u00b7 CI \u00b7 traps \u00b7 test-cases",
   "requires": "nothing, start here",
-  "notes": "Verified on macOS with Unity 6000.3. Windows is untested."
+  "notes": "Verified on macOS with Unity 6000.7 (package 1.2.0) and 6000.3 (package 1.1.0), CLI 1.4.0. Windows and Linux are untested."
 }

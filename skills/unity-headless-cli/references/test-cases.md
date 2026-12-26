@@ -3,6 +3,162 @@
 Newest section first. Older sections keep the command names of their
 date; from 0.9.0-exp.1 on, every command is `<group> <name>`.
 
+## CLI 1.4.0, package 1.2.0 and 1.1.0 (RE-RUN 2026-12-26)
+
+Sources: the Unity CLI docs as published on 2026-12-26, the CLI release
+notes 1.0.0 to 1.4.0, and the changelog, `Documentation~` and `unity-pipeline`
+skill inside the 1.2.0 package. Where the docs and the editor disagreed, the
+editor decided.
+
+Rig, on one macOS arm64 machine that is used over SSH:
+
+- **B (main):** Unity 6000.7.1f1, com.unity.pipeline 1.2.0
+- **A:** Unity 6000.3.10f1, com.unity.pipeline 1.1.0
+- Unity CLI 1.4.0 (Homebrew cask), scratch projects, batchmode editors
+
+All `unity command`, `unity wait` and `unity status` lines in the `bash` blocks of
+SKILL.md and unity-cli-ref.md were extracted and run on rig B. Lines that need
+a different state (a saved scene, a real path) were repeated in that state. The
+C# example was extracted from the reference, compiled and run on both rigs.
+
+### Package version for each editor
+
+- [x] 1.2.0 on 6000.3.10f1: `RuntimeHitTest.cs(104,26): error CS1061:
+      'PanelSettings' does not contain a definition for 'renderMode'`. The
+      batchmode editor exits. `unity status --until-ready` exits 6 in 13 s
+- [x] 1.1.0 on 6000.3.10f1: compiles, editor ready in 15 s
+- [x] The boundary comes from the UnityCsReference tags: `renderMode` is
+      internal in 6000.3.0f1 to 6000.3.10f1 and public from 6000.3.11f1. It is
+      also public in 6000.4.0b11, 6000.5.0a8, 6000.6 and 6000.7
+- [x] `unity pipeline install` and `unity pipeline upgrade` put 1.2.0 into the
+      6000.3.10f1 project with exit 0 and an empty `warnings` list
+- [x] `--version` pins a version. `--package-version` still parses and prints
+      "is deprecated. Use --version instead."
+- [x] `pipeline install` writes `.claude/skills/unity-pipeline` into the
+      project and nothing into the home folder. `--no-skill` prevents it. A
+      second run reports `alreadyInstalled: true`
+- [x] 1.2.0 without com.unity.test-framework: `test run` and `test list` exit
+      6 and name the package
+- [x] Source check: `EditorPipelineConfig.cs` has the settings migration from
+      0.x in 1.1.0 and does not have it in 1.2.0
+
+### Start, stop, address
+
+- [x] `unity open --batchmode --until-ready`: 6 to 25 s, exit 0, editor stays
+      alive. With a compile error it exits 6 after 10 s. `--args "-logFile
+      <path>"` and `--editor-path` work
+- [x] Direct start of the Unity binary, then `unity status --until-ready`
+- [x] `unity close` refuses unsaved scenes (exit 6). `--save` and `--discard`
+      work
+- [x] `unity close` on an editor from an unregistered folder (`--editor-path`):
+      exit 0, `closed: false`, `reason: not_open`, and the editor still runs.
+      `unity command editor quit --discard` stopped it in 3 s. `unity editors
+      add` as a fix is from the docs, not run
+- [x] `-nographics`: `capture game_view` exits 6, "No GPU available"
+- [x] Two editors at the same time, addressed with `--project-path`
+- [x] No project named: the CLI warns that it scanned all processes
+- [x] `unity status`, `unity editors running` and `unity pipeline editors` list
+      batchmode editors. The old "the lists show zero rows" trap is gone
+- [x] Direct HTTP: `127.0.0.1` 200, `localhost` 400, no token 401
+
+### Drive
+
+- [x] 204 commands in 38 groups on rig B. The table in the reference was
+      compared with the live catalog: no name missing, no name extra
+- [x] Gone since 0.9.0: `script eval_file` and `capture screenshot` (exit 13)
+- [x] `--enable` is refused (exit 2, "Did you mean --enabled?")
+- [x] Round trip, median of 15 calls: `script eval` 35 to 39 ms,
+      `editor status` 22 ms, `gameobject create` 39 ms
+- [x] `script eval`: inline, `--file`, `using`, local functions, `await`,
+      `--auto-import`, `--dry-run`. Compile error and exception exit 6. A
+      timeout exits 14
+- [x] `script run --entry --args`, `job batch` with `$0`, `capture game_view`
+      with a path, Play Mode start and stop with `--wait`
+- [x] `--json` prints the bare result, and the error text goes to stderr. A
+      compile error leaves stdout empty. A failed test run still prints its
+      records. The docs promise an envelope for errors. `unity command` does
+      not write one
+- [x] `unity command <group> <name> --help` prints the parameters of that
+      command. The `unity-pipeline` skill of package 1.2.0 says that it does not
+
+### Waits
+
+- [x] `lighting bake --detach` + `unity job wait`, and `lighting bake --wait`,
+      both return with `"status":"baking"`. The 0.9.0 version of this skill
+      showed the first one as the way to wait. It was wrong
+- [x] `unity wait operation --status-command "lighting bake_status"` waits and
+      prints `"status":"completed"`
+- [x] `package add --confirm true --wait` returned while the download of
+      Addressables still ran (`package status`: `in_progress`)
+- [x] `package add --confirm true --wait true` exits 0 with `"status":
+      "dry_run"` and installs nothing. `test run --wait true` reads `true` as
+      the filter (exit 2). The `unity-pipeline` skill of package 1.2.0 shows
+      this form for `package add`
+- [x] `package add`, `unity wait operation --status-command "package status"`,
+      `unity wait ready`: the types of the package load after it
+- [x] `script recompile --wait` and `test run --async-tests true --wait` also
+      work with package 1.1.0
+- [x] `--detach`, `unity job status`, `wait` and `cancel`
+
+### Custom commands
+
+- [x] `[CliGroupCommand]` with `CommandContext` and `ExitCode`: `--strict true`
+      exits 6
+- [x] The example of the 0.9.0 version (`return strict ? 1 : 0; // non-zero
+      fails CI`) prints `1` and exits 0. It never failed CI. Replaced
+- [x] `[CliCommand(group, name, description)]` and the two-argument form run.
+      An async command with `await Task.Yield()` runs. A parameter named
+      `format` never gets its value
+- [x] In an assembly definition: CS0234 without a reference to
+      `Unity.Pipeline.Attributes`, compiles with it
+
+### Closed editor (rig A)
+
+- [x] `unity test`: 9 s, exit 0. A failing test exits 8. A filter that matches
+      nothing exits **0**. With the project open it refuses (exit 6)
+- [x] `unity run --command "mytool validate_content" -- --strict true`: 11 s,
+      exit 6. This was "not verified" since 2026-08-22
+- [x] `unity build --target StandaloneOSX`: builds with the editor closed, and
+      through the open editor (`viaRunningEditor: true`). An empty build list
+      fails with "'' is an incorrect path for a scene file"
+- [x] `unity projects create --bare --no-cloud`, `unity ci init --dry-run`
+- [x] The same two tests: 0.7 to 1.9 s through the open editor, 9 s with `unity
+      test`, 5 s with `Unity -runTests`. The 7 s and 42 s in SKILL.md are from
+      a real project of the author, not from this rig
+
+### Commands that hang
+
+The cause of the hang with CLI 1.4.0 is the macOS keychain. The 2026-08-22
+record (CLI beta.5 and beta.6) ruled the keychain out and suspected the
+licensing client. That can be a different fault, which this rig did not show.
+
+- [x] With CLI 1.4.0, `auth status`, `license status`, `cloud status`,
+      `preflight`, `projects create` and `unity test` gave no output until the
+      time limit (60 s, 420 s for `projects create`). `unity open` stopped with
+      `OPEN_LAUNCH_TIMEOUT` at the "refresh-sign-in" step
+- [x] A `SecurityAgent` process started at the same moment. `unity doctor`
+      answered in 1.7 s with `sessionState: unreadable` and
+      `DOCTOR_CHECK_AUTH_KEYCHAIN_DENIED`
+- [x] After the user allowed the keychain access on the screen of the Mac,
+      the same commands ran in 1.1 to 2.5 s, and `sessionState` was `fresh`
+
+### Install
+
+- [x] `curl -fsSL https://unity.com/install.sh | UNITY_CLI_SKIP_SETUP=1 bash` in
+      an isolated home folder: installs 1.4.0, no agent skills. The script runs
+      `unity skill install --all` without the variable (read, not run)
+- [x] The Homebrew cask 1.4.0 runs. The hang of the 1.0.0-beta.6 cask is gone
+
+### Not verified (2026-12-26)
+
+- Windows and Linux: install lines and paths are from the docs.
+- Unity 6000.0 to 6000.2, and the refusal on 6000.5.0 to 6000.5.2: from the
+  release notes.
+- Exit codes 3, 7, 17 and 18: from the docs.
+- Service account sign-in, floating licenses, `unity test --coverage`, `unity
+  build --profile`.
+- The runtime server in a development Player.
+
 ## Package 0.9.0-exp.1 catch-up (RE-RUN 2026-10-27)
 
 Rig: Unity 6000.3.10f1 batchmode editor (`-batchmode -nographics`,
